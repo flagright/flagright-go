@@ -20,8 +20,8 @@ var (
 
 type TransactionEventMonitoringResult struct {
 	EventId          string                        `json:"eventId" url:"eventId"`
-	Transaction      *Transaction                  `json:"transaction" url:"transaction"`
-	Status           *RuleAction                   `json:"status,omitempty" url:"status,omitempty"`
+	Transaction      *TransactionWithStatus        `json:"transaction" url:"transaction"`
+	Status           RuleAction                    `json:"status" url:"status"`
 	RiskScoreDetails *TransactionRiskScoringResult `json:"riskScoreDetails,omitempty" url:"riskScoreDetails,omitempty"`
 	// Unique transaction identifier
 	ExecutedRules []*ExecutedRulesResult `json:"executedRules" url:"executedRules"`
@@ -42,16 +42,16 @@ func (t *TransactionEventMonitoringResult) GetEventId() string {
 	return t.EventId
 }
 
-func (t *TransactionEventMonitoringResult) GetTransaction() *Transaction {
+func (t *TransactionEventMonitoringResult) GetTransaction() *TransactionWithStatus {
 	if t == nil {
 		return nil
 	}
 	return t.Transaction
 }
 
-func (t *TransactionEventMonitoringResult) GetStatus() *RuleAction {
+func (t *TransactionEventMonitoringResult) GetStatus() RuleAction {
 	if t == nil {
-		return nil
+		return ""
 	}
 	return t.Status
 }
@@ -100,14 +100,14 @@ func (t *TransactionEventMonitoringResult) SetEventId(eventId string) {
 
 // SetTransaction sets the Transaction field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TransactionEventMonitoringResult) SetTransaction(transaction *Transaction) {
+func (t *TransactionEventMonitoringResult) SetTransaction(transaction *TransactionWithStatus) {
 	t.Transaction = transaction
 	t.require(transactionEventMonitoringResultFieldTransaction)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TransactionEventMonitoringResult) SetStatus(status *RuleAction) {
+func (t *TransactionEventMonitoringResult) SetStatus(status RuleAction) {
 	t.Status = status
 	t.require(transactionEventMonitoringResultFieldStatus)
 }
@@ -455,4 +455,1137 @@ func (t *TransactionEventWithRulesResult) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", t)
+}
+
+var (
+	transactionWithStatusFieldType                      = big.NewInt(1 << 0)
+	transactionWithStatusFieldTransactionId             = big.NewInt(1 << 1)
+	transactionWithStatusFieldTimestamp                 = big.NewInt(1 << 2)
+	transactionWithStatusFieldOriginUserId              = big.NewInt(1 << 3)
+	transactionWithStatusFieldDestinationUserId         = big.NewInt(1 << 4)
+	transactionWithStatusFieldTransactionState          = big.NewInt(1 << 5)
+	transactionWithStatusFieldOriginAmountDetails       = big.NewInt(1 << 6)
+	transactionWithStatusFieldDestinationAmountDetails  = big.NewInt(1 << 7)
+	transactionWithStatusFieldOriginPaymentDetails      = big.NewInt(1 << 8)
+	transactionWithStatusFieldDestinationPaymentDetails = big.NewInt(1 << 9)
+	transactionWithStatusFieldOriginFundsInfo           = big.NewInt(1 << 10)
+	transactionWithStatusFieldCorporateEntity           = big.NewInt(1 << 11)
+	transactionWithStatusFieldRelatedTransactionIds     = big.NewInt(1 << 12)
+	transactionWithStatusFieldProductType               = big.NewInt(1 << 13)
+	transactionWithStatusFieldPromotionCodeUsed         = big.NewInt(1 << 14)
+	transactionWithStatusFieldReference                 = big.NewInt(1 << 15)
+	transactionWithStatusFieldOriginDeviceData          = big.NewInt(1 << 16)
+	transactionWithStatusFieldDestinationDeviceData     = big.NewInt(1 << 17)
+	transactionWithStatusFieldMetadata                  = big.NewInt(1 << 18)
+	transactionWithStatusFieldTags                      = big.NewInt(1 << 19)
+	transactionWithStatusFieldJurisdiction              = big.NewInt(1 << 20)
+	transactionWithStatusFieldExternalLinks             = big.NewInt(1 << 21)
+	transactionWithStatusFieldCustomObject              = big.NewInt(1 << 22)
+	transactionWithStatusFieldStatus                    = big.NewInt(1 << 23)
+)
+
+type TransactionWithStatus struct {
+	// Type of transaction (ex: DEPOSIT, WITHDRAWAL, TRANSFER, EXTERNAL_PAYMENT, REFUND, OTHER)
+	Type string `json:"type" url:"type"`
+	// Unique transaction identifier
+	TransactionId string `json:"transactionId" url:"transactionId"`
+	// Timestamp of when transaction took place
+	Timestamp float64 `json:"timestamp" url:"timestamp"`
+	// UserId for where the transaction originates from
+	OriginUserId *string `json:"originUserId,omitempty" url:"originUserId,omitempty"`
+	// UserId for transaction's destination. In other words, where the value is being transferred to.
+	DestinationUserId        *string                   `json:"destinationUserId,omitempty" url:"destinationUserId,omitempty"`
+	TransactionState         *TransactionState         `json:"transactionState,omitempty" url:"transactionState,omitempty"`
+	OriginAmountDetails      *TransactionAmountDetails `json:"originAmountDetails,omitempty" url:"originAmountDetails,omitempty"`
+	DestinationAmountDetails *TransactionAmountDetails `json:"destinationAmountDetails,omitempty" url:"destinationAmountDetails,omitempty"`
+	// Payment details of the origin. It can be a bank account number, wallet ID, card fingerprint etc.
+	OriginPaymentDetails      *TransactionWithStatusOriginPaymentDetails      `json:"originPaymentDetails,omitempty" url:"originPaymentDetails,omitempty"`
+	DestinationPaymentDetails *TransactionWithStatusDestinationPaymentDetails `json:"destinationPaymentDetails,omitempty" url:"destinationPaymentDetails,omitempty"`
+	OriginFundsInfo           *OriginFundsInfo                                `json:"originFundsInfo,omitempty" url:"originFundsInfo,omitempty"`
+	CorporateEntity           *CorporateEntityDetails                         `json:"corporateEntity,omitempty" url:"corporateEntity,omitempty"`
+	// IDs of transactions related to this transaction. Ex: refund, split bills
+	RelatedTransactionIds []string `json:"relatedTransactionIds,omitempty" url:"relatedTransactionIds,omitempty"`
+	// Type of produce being used by the consumer (ex wallets, payments etc)
+	ProductType *string `json:"productType,omitempty" url:"productType,omitempty"`
+	// Whether a promotion code was used or not the transaction
+	PromotionCodeUsed *bool `json:"promotionCodeUsed,omitempty" url:"promotionCodeUsed,omitempty"`
+	// Reference field for the transaction indicating the purpose of the transaction etc.
+	Reference             *string              `json:"reference,omitempty" url:"reference,omitempty"`
+	OriginDeviceData      *DeviceData          `json:"originDeviceData,omitempty" url:"originDeviceData,omitempty"`
+	DestinationDeviceData *DeviceData          `json:"destinationDeviceData,omitempty" url:"destinationDeviceData,omitempty"`
+	Metadata              *TransactionMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Additional information that can be added via tags
+	Tags []*Tag `json:"tags,omitempty" url:"tags,omitempty"`
+	// Legal authority or region governing the transaction
+	Jurisdiction *string `json:"jurisdiction,omitempty" url:"jurisdiction,omitempty"`
+	// External links related to the transaction
+	ExternalLinks []string `json:"externalLinks,omitempty" url:"externalLinks,omitempty"`
+	// Typed Object defined on the console for additional data
+	CustomObject map[string]any `json:"customObject,omitempty" url:"customObject,omitempty"`
+	Status       RuleAction     `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (t *TransactionWithStatus) GetType() string {
+	if t == nil {
+		return ""
+	}
+	return t.Type
+}
+
+func (t *TransactionWithStatus) GetTransactionId() string {
+	if t == nil {
+		return ""
+	}
+	return t.TransactionId
+}
+
+func (t *TransactionWithStatus) GetTimestamp() float64 {
+	if t == nil {
+		return 0
+	}
+	return t.Timestamp
+}
+
+func (t *TransactionWithStatus) GetOriginUserId() *string {
+	if t == nil {
+		return nil
+	}
+	return t.OriginUserId
+}
+
+func (t *TransactionWithStatus) GetDestinationUserId() *string {
+	if t == nil {
+		return nil
+	}
+	return t.DestinationUserId
+}
+
+func (t *TransactionWithStatus) GetTransactionState() *TransactionState {
+	if t == nil {
+		return nil
+	}
+	return t.TransactionState
+}
+
+func (t *TransactionWithStatus) GetOriginAmountDetails() *TransactionAmountDetails {
+	if t == nil {
+		return nil
+	}
+	return t.OriginAmountDetails
+}
+
+func (t *TransactionWithStatus) GetDestinationAmountDetails() *TransactionAmountDetails {
+	if t == nil {
+		return nil
+	}
+	return t.DestinationAmountDetails
+}
+
+func (t *TransactionWithStatus) GetOriginPaymentDetails() *TransactionWithStatusOriginPaymentDetails {
+	if t == nil {
+		return nil
+	}
+	return t.OriginPaymentDetails
+}
+
+func (t *TransactionWithStatus) GetDestinationPaymentDetails() *TransactionWithStatusDestinationPaymentDetails {
+	if t == nil {
+		return nil
+	}
+	return t.DestinationPaymentDetails
+}
+
+func (t *TransactionWithStatus) GetOriginFundsInfo() *OriginFundsInfo {
+	if t == nil {
+		return nil
+	}
+	return t.OriginFundsInfo
+}
+
+func (t *TransactionWithStatus) GetCorporateEntity() *CorporateEntityDetails {
+	if t == nil {
+		return nil
+	}
+	return t.CorporateEntity
+}
+
+func (t *TransactionWithStatus) GetRelatedTransactionIds() []string {
+	if t == nil {
+		return nil
+	}
+	return t.RelatedTransactionIds
+}
+
+func (t *TransactionWithStatus) GetProductType() *string {
+	if t == nil {
+		return nil
+	}
+	return t.ProductType
+}
+
+func (t *TransactionWithStatus) GetPromotionCodeUsed() *bool {
+	if t == nil {
+		return nil
+	}
+	return t.PromotionCodeUsed
+}
+
+func (t *TransactionWithStatus) GetReference() *string {
+	if t == nil {
+		return nil
+	}
+	return t.Reference
+}
+
+func (t *TransactionWithStatus) GetOriginDeviceData() *DeviceData {
+	if t == nil {
+		return nil
+	}
+	return t.OriginDeviceData
+}
+
+func (t *TransactionWithStatus) GetDestinationDeviceData() *DeviceData {
+	if t == nil {
+		return nil
+	}
+	return t.DestinationDeviceData
+}
+
+func (t *TransactionWithStatus) GetMetadata() *TransactionMetadata {
+	if t == nil {
+		return nil
+	}
+	return t.Metadata
+}
+
+func (t *TransactionWithStatus) GetTags() []*Tag {
+	if t == nil {
+		return nil
+	}
+	return t.Tags
+}
+
+func (t *TransactionWithStatus) GetJurisdiction() *string {
+	if t == nil {
+		return nil
+	}
+	return t.Jurisdiction
+}
+
+func (t *TransactionWithStatus) GetExternalLinks() []string {
+	if t == nil {
+		return nil
+	}
+	return t.ExternalLinks
+}
+
+func (t *TransactionWithStatus) GetCustomObject() map[string]any {
+	if t == nil {
+		return nil
+	}
+	return t.CustomObject
+}
+
+func (t *TransactionWithStatus) GetStatus() RuleAction {
+	if t == nil {
+		return ""
+	}
+	return t.Status
+}
+
+func (t *TransactionWithStatus) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
+	return t.extraProperties
+}
+
+func (t *TransactionWithStatus) require(field *big.Int) {
+	if t.explicitFields == nil {
+		t.explicitFields = big.NewInt(0)
+	}
+	t.explicitFields.Or(t.explicitFields, field)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetType(type_ string) {
+	t.Type = type_
+	t.require(transactionWithStatusFieldType)
+}
+
+// SetTransactionId sets the TransactionId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetTransactionId(transactionId string) {
+	t.TransactionId = transactionId
+	t.require(transactionWithStatusFieldTransactionId)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetTimestamp(timestamp float64) {
+	t.Timestamp = timestamp
+	t.require(transactionWithStatusFieldTimestamp)
+}
+
+// SetOriginUserId sets the OriginUserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetOriginUserId(originUserId *string) {
+	t.OriginUserId = originUserId
+	t.require(transactionWithStatusFieldOriginUserId)
+}
+
+// SetDestinationUserId sets the DestinationUserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetDestinationUserId(destinationUserId *string) {
+	t.DestinationUserId = destinationUserId
+	t.require(transactionWithStatusFieldDestinationUserId)
+}
+
+// SetTransactionState sets the TransactionState field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetTransactionState(transactionState *TransactionState) {
+	t.TransactionState = transactionState
+	t.require(transactionWithStatusFieldTransactionState)
+}
+
+// SetOriginAmountDetails sets the OriginAmountDetails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetOriginAmountDetails(originAmountDetails *TransactionAmountDetails) {
+	t.OriginAmountDetails = originAmountDetails
+	t.require(transactionWithStatusFieldOriginAmountDetails)
+}
+
+// SetDestinationAmountDetails sets the DestinationAmountDetails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetDestinationAmountDetails(destinationAmountDetails *TransactionAmountDetails) {
+	t.DestinationAmountDetails = destinationAmountDetails
+	t.require(transactionWithStatusFieldDestinationAmountDetails)
+}
+
+// SetOriginPaymentDetails sets the OriginPaymentDetails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetOriginPaymentDetails(originPaymentDetails *TransactionWithStatusOriginPaymentDetails) {
+	t.OriginPaymentDetails = originPaymentDetails
+	t.require(transactionWithStatusFieldOriginPaymentDetails)
+}
+
+// SetDestinationPaymentDetails sets the DestinationPaymentDetails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetDestinationPaymentDetails(destinationPaymentDetails *TransactionWithStatusDestinationPaymentDetails) {
+	t.DestinationPaymentDetails = destinationPaymentDetails
+	t.require(transactionWithStatusFieldDestinationPaymentDetails)
+}
+
+// SetOriginFundsInfo sets the OriginFundsInfo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetOriginFundsInfo(originFundsInfo *OriginFundsInfo) {
+	t.OriginFundsInfo = originFundsInfo
+	t.require(transactionWithStatusFieldOriginFundsInfo)
+}
+
+// SetCorporateEntity sets the CorporateEntity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetCorporateEntity(corporateEntity *CorporateEntityDetails) {
+	t.CorporateEntity = corporateEntity
+	t.require(transactionWithStatusFieldCorporateEntity)
+}
+
+// SetRelatedTransactionIds sets the RelatedTransactionIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetRelatedTransactionIds(relatedTransactionIds []string) {
+	t.RelatedTransactionIds = relatedTransactionIds
+	t.require(transactionWithStatusFieldRelatedTransactionIds)
+}
+
+// SetProductType sets the ProductType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetProductType(productType *string) {
+	t.ProductType = productType
+	t.require(transactionWithStatusFieldProductType)
+}
+
+// SetPromotionCodeUsed sets the PromotionCodeUsed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetPromotionCodeUsed(promotionCodeUsed *bool) {
+	t.PromotionCodeUsed = promotionCodeUsed
+	t.require(transactionWithStatusFieldPromotionCodeUsed)
+}
+
+// SetReference sets the Reference field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetReference(reference *string) {
+	t.Reference = reference
+	t.require(transactionWithStatusFieldReference)
+}
+
+// SetOriginDeviceData sets the OriginDeviceData field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetOriginDeviceData(originDeviceData *DeviceData) {
+	t.OriginDeviceData = originDeviceData
+	t.require(transactionWithStatusFieldOriginDeviceData)
+}
+
+// SetDestinationDeviceData sets the DestinationDeviceData field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetDestinationDeviceData(destinationDeviceData *DeviceData) {
+	t.DestinationDeviceData = destinationDeviceData
+	t.require(transactionWithStatusFieldDestinationDeviceData)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetMetadata(metadata *TransactionMetadata) {
+	t.Metadata = metadata
+	t.require(transactionWithStatusFieldMetadata)
+}
+
+// SetTags sets the Tags field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetTags(tags []*Tag) {
+	t.Tags = tags
+	t.require(transactionWithStatusFieldTags)
+}
+
+// SetJurisdiction sets the Jurisdiction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetJurisdiction(jurisdiction *string) {
+	t.Jurisdiction = jurisdiction
+	t.require(transactionWithStatusFieldJurisdiction)
+}
+
+// SetExternalLinks sets the ExternalLinks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetExternalLinks(externalLinks []string) {
+	t.ExternalLinks = externalLinks
+	t.require(transactionWithStatusFieldExternalLinks)
+}
+
+// SetCustomObject sets the CustomObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetCustomObject(customObject map[string]any) {
+	t.CustomObject = customObject
+	t.require(transactionWithStatusFieldCustomObject)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionWithStatus) SetStatus(status RuleAction) {
+	t.Status = status
+	t.require(transactionWithStatusFieldStatus)
+}
+
+func (t *TransactionWithStatus) UnmarshalJSON(data []byte) error {
+	type unmarshaler TransactionWithStatus
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*t = TransactionWithStatus(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *t)
+	if err != nil {
+		return err
+	}
+	t.extraProperties = extraProperties
+	t.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (t *TransactionWithStatus) MarshalJSON() ([]byte, error) {
+	type embed TransactionWithStatus
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*t),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (t *TransactionWithStatus) String() string {
+	if t == nil {
+		return "<nil>"
+	}
+	if len(t.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(t); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", t)
+}
+
+type TransactionWithStatusDestinationPaymentDetails struct {
+	Method             string
+	Card               *CardDetails
+	GenericBankAccount *GenericBankAccountDetails
+	Iban               *IbanDetails
+	Ach                *AchDetails
+	Upi                *UpiDetails
+	Wallet             *WalletDetails
+	Swift              *SwiftDetails
+	Mpesa              *MpesaDetails
+	Check              *CheckDetails
+	Cash               *CashDetails
+	Npp                *NppDetails
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetMethod() string {
+	if t == nil {
+		return ""
+	}
+	return t.Method
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetCard() *CardDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Card
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetGenericBankAccount() *GenericBankAccountDetails {
+	if t == nil {
+		return nil
+	}
+	return t.GenericBankAccount
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetIban() *IbanDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Iban
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetAch() *AchDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Ach
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetUpi() *UpiDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Upi
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetWallet() *WalletDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Wallet
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetSwift() *SwiftDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Swift
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetMpesa() *MpesaDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Mpesa
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetCheck() *CheckDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Check
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetCash() *CashDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Cash
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) GetNpp() *NppDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Npp
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Method string `json:"method"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	t.Method = unmarshaler.Method
+	if unmarshaler.Method == "" {
+		return fmt.Errorf("%T did not include discriminant method", t)
+	}
+	switch unmarshaler.Method {
+	case "CARD":
+		value := new(CardDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Card = value
+	case "GENERIC_BANK_ACCOUNT":
+		value := new(GenericBankAccountDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.GenericBankAccount = value
+	case "IBAN":
+		value := new(IbanDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Iban = value
+	case "ACH":
+		value := new(AchDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Ach = value
+	case "UPI":
+		value := new(UpiDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Upi = value
+	case "WALLET":
+		value := new(WalletDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Wallet = value
+	case "SWIFT":
+		value := new(SwiftDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Swift = value
+	case "MPESA":
+		value := new(MpesaDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Mpesa = value
+	case "CHECK":
+		value := new(CheckDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Check = value
+	case "CASH":
+		value := new(CashDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Cash = value
+	case "NPP":
+		value := new(NppDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Npp = value
+	}
+	return nil
+}
+
+func (t TransactionWithStatusDestinationPaymentDetails) MarshalJSON() ([]byte, error) {
+	if err := t.validate(); err != nil {
+		return nil, err
+	}
+	if t.Card != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Card, "method", "CARD")
+	}
+	if t.GenericBankAccount != nil {
+		return internal.MarshalJSONWithExtraProperty(t.GenericBankAccount, "method", "GENERIC_BANK_ACCOUNT")
+	}
+	if t.Iban != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Iban, "method", "IBAN")
+	}
+	if t.Ach != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Ach, "method", "ACH")
+	}
+	if t.Upi != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Upi, "method", "UPI")
+	}
+	if t.Wallet != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Wallet, "method", "WALLET")
+	}
+	if t.Swift != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Swift, "method", "SWIFT")
+	}
+	if t.Mpesa != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Mpesa, "method", "MPESA")
+	}
+	if t.Check != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Check, "method", "CHECK")
+	}
+	if t.Cash != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Cash, "method", "CASH")
+	}
+	if t.Npp != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Npp, "method", "NPP")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+type TransactionWithStatusDestinationPaymentDetailsVisitor interface {
+	VisitCard(*CardDetails) error
+	VisitGenericBankAccount(*GenericBankAccountDetails) error
+	VisitIban(*IbanDetails) error
+	VisitAch(*AchDetails) error
+	VisitUpi(*UpiDetails) error
+	VisitWallet(*WalletDetails) error
+	VisitSwift(*SwiftDetails) error
+	VisitMpesa(*MpesaDetails) error
+	VisitCheck(*CheckDetails) error
+	VisitCash(*CashDetails) error
+	VisitNpp(*NppDetails) error
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) Accept(visitor TransactionWithStatusDestinationPaymentDetailsVisitor) error {
+	if t.Card != nil {
+		return visitor.VisitCard(t.Card)
+	}
+	if t.GenericBankAccount != nil {
+		return visitor.VisitGenericBankAccount(t.GenericBankAccount)
+	}
+	if t.Iban != nil {
+		return visitor.VisitIban(t.Iban)
+	}
+	if t.Ach != nil {
+		return visitor.VisitAch(t.Ach)
+	}
+	if t.Upi != nil {
+		return visitor.VisitUpi(t.Upi)
+	}
+	if t.Wallet != nil {
+		return visitor.VisitWallet(t.Wallet)
+	}
+	if t.Swift != nil {
+		return visitor.VisitSwift(t.Swift)
+	}
+	if t.Mpesa != nil {
+		return visitor.VisitMpesa(t.Mpesa)
+	}
+	if t.Check != nil {
+		return visitor.VisitCheck(t.Check)
+	}
+	if t.Cash != nil {
+		return visitor.VisitCash(t.Cash)
+	}
+	if t.Npp != nil {
+		return visitor.VisitNpp(t.Npp)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+func (t *TransactionWithStatusDestinationPaymentDetails) validate() error {
+	if t == nil {
+		return fmt.Errorf("type %T is nil", t)
+	}
+	var fields []string
+	if t.Card != nil {
+		fields = append(fields, "CARD")
+	}
+	if t.GenericBankAccount != nil {
+		fields = append(fields, "GENERIC_BANK_ACCOUNT")
+	}
+	if t.Iban != nil {
+		fields = append(fields, "IBAN")
+	}
+	if t.Ach != nil {
+		fields = append(fields, "ACH")
+	}
+	if t.Upi != nil {
+		fields = append(fields, "UPI")
+	}
+	if t.Wallet != nil {
+		fields = append(fields, "WALLET")
+	}
+	if t.Swift != nil {
+		fields = append(fields, "SWIFT")
+	}
+	if t.Mpesa != nil {
+		fields = append(fields, "MPESA")
+	}
+	if t.Check != nil {
+		fields = append(fields, "CHECK")
+	}
+	if t.Cash != nil {
+		fields = append(fields, "CASH")
+	}
+	if t.Npp != nil {
+		fields = append(fields, "NPP")
+	}
+	if len(fields) == 0 {
+		if t.Method != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", t, t.Method)
+		}
+		return fmt.Errorf("type %T is empty", t)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", t, fields)
+	}
+	if t.Method != "" {
+		field := fields[0]
+		if t.Method != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				t,
+				t.Method,
+				t,
+			)
+		}
+	}
+	return nil
+}
+
+// Payment details of the origin. It can be a bank account number, wallet ID, card fingerprint etc.
+type TransactionWithStatusOriginPaymentDetails struct {
+	Method             string
+	Card               *CardDetails
+	GenericBankAccount *GenericBankAccountDetails
+	Iban               *IbanDetails
+	Ach                *AchDetails
+	Swift              *SwiftDetails
+	Mpesa              *MpesaDetails
+	Upi                *UpiDetails
+	Wallet             *WalletDetails
+	Check              *CheckDetails
+	Cash               *CashDetails
+	Npp                *NppDetails
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetMethod() string {
+	if t == nil {
+		return ""
+	}
+	return t.Method
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetCard() *CardDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Card
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetGenericBankAccount() *GenericBankAccountDetails {
+	if t == nil {
+		return nil
+	}
+	return t.GenericBankAccount
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetIban() *IbanDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Iban
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetAch() *AchDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Ach
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetSwift() *SwiftDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Swift
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetMpesa() *MpesaDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Mpesa
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetUpi() *UpiDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Upi
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetWallet() *WalletDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Wallet
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetCheck() *CheckDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Check
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetCash() *CashDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Cash
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) GetNpp() *NppDetails {
+	if t == nil {
+		return nil
+	}
+	return t.Npp
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Method string `json:"method"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	t.Method = unmarshaler.Method
+	if unmarshaler.Method == "" {
+		return fmt.Errorf("%T did not include discriminant method", t)
+	}
+	switch unmarshaler.Method {
+	case "CARD":
+		value := new(CardDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Card = value
+	case "GENERIC_BANK_ACCOUNT":
+		value := new(GenericBankAccountDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.GenericBankAccount = value
+	case "IBAN":
+		value := new(IbanDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Iban = value
+	case "ACH":
+		value := new(AchDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Ach = value
+	case "SWIFT":
+		value := new(SwiftDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Swift = value
+	case "MPESA":
+		value := new(MpesaDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Mpesa = value
+	case "UPI":
+		value := new(UpiDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Upi = value
+	case "WALLET":
+		value := new(WalletDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Wallet = value
+	case "CHECK":
+		value := new(CheckDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Check = value
+	case "CASH":
+		value := new(CashDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Cash = value
+	case "NPP":
+		value := new(NppDetails)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Npp = value
+	}
+	return nil
+}
+
+func (t TransactionWithStatusOriginPaymentDetails) MarshalJSON() ([]byte, error) {
+	if err := t.validate(); err != nil {
+		return nil, err
+	}
+	if t.Card != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Card, "method", "CARD")
+	}
+	if t.GenericBankAccount != nil {
+		return internal.MarshalJSONWithExtraProperty(t.GenericBankAccount, "method", "GENERIC_BANK_ACCOUNT")
+	}
+	if t.Iban != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Iban, "method", "IBAN")
+	}
+	if t.Ach != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Ach, "method", "ACH")
+	}
+	if t.Swift != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Swift, "method", "SWIFT")
+	}
+	if t.Mpesa != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Mpesa, "method", "MPESA")
+	}
+	if t.Upi != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Upi, "method", "UPI")
+	}
+	if t.Wallet != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Wallet, "method", "WALLET")
+	}
+	if t.Check != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Check, "method", "CHECK")
+	}
+	if t.Cash != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Cash, "method", "CASH")
+	}
+	if t.Npp != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Npp, "method", "NPP")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+type TransactionWithStatusOriginPaymentDetailsVisitor interface {
+	VisitCard(*CardDetails) error
+	VisitGenericBankAccount(*GenericBankAccountDetails) error
+	VisitIban(*IbanDetails) error
+	VisitAch(*AchDetails) error
+	VisitSwift(*SwiftDetails) error
+	VisitMpesa(*MpesaDetails) error
+	VisitUpi(*UpiDetails) error
+	VisitWallet(*WalletDetails) error
+	VisitCheck(*CheckDetails) error
+	VisitCash(*CashDetails) error
+	VisitNpp(*NppDetails) error
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) Accept(visitor TransactionWithStatusOriginPaymentDetailsVisitor) error {
+	if t.Card != nil {
+		return visitor.VisitCard(t.Card)
+	}
+	if t.GenericBankAccount != nil {
+		return visitor.VisitGenericBankAccount(t.GenericBankAccount)
+	}
+	if t.Iban != nil {
+		return visitor.VisitIban(t.Iban)
+	}
+	if t.Ach != nil {
+		return visitor.VisitAch(t.Ach)
+	}
+	if t.Swift != nil {
+		return visitor.VisitSwift(t.Swift)
+	}
+	if t.Mpesa != nil {
+		return visitor.VisitMpesa(t.Mpesa)
+	}
+	if t.Upi != nil {
+		return visitor.VisitUpi(t.Upi)
+	}
+	if t.Wallet != nil {
+		return visitor.VisitWallet(t.Wallet)
+	}
+	if t.Check != nil {
+		return visitor.VisitCheck(t.Check)
+	}
+	if t.Cash != nil {
+		return visitor.VisitCash(t.Cash)
+	}
+	if t.Npp != nil {
+		return visitor.VisitNpp(t.Npp)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+func (t *TransactionWithStatusOriginPaymentDetails) validate() error {
+	if t == nil {
+		return fmt.Errorf("type %T is nil", t)
+	}
+	var fields []string
+	if t.Card != nil {
+		fields = append(fields, "CARD")
+	}
+	if t.GenericBankAccount != nil {
+		fields = append(fields, "GENERIC_BANK_ACCOUNT")
+	}
+	if t.Iban != nil {
+		fields = append(fields, "IBAN")
+	}
+	if t.Ach != nil {
+		fields = append(fields, "ACH")
+	}
+	if t.Swift != nil {
+		fields = append(fields, "SWIFT")
+	}
+	if t.Mpesa != nil {
+		fields = append(fields, "MPESA")
+	}
+	if t.Upi != nil {
+		fields = append(fields, "UPI")
+	}
+	if t.Wallet != nil {
+		fields = append(fields, "WALLET")
+	}
+	if t.Check != nil {
+		fields = append(fields, "CHECK")
+	}
+	if t.Cash != nil {
+		fields = append(fields, "CASH")
+	}
+	if t.Npp != nil {
+		fields = append(fields, "NPP")
+	}
+	if len(fields) == 0 {
+		if t.Method != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", t, t.Method)
+		}
+		return fmt.Errorf("type %T is empty", t)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", t, fields)
+	}
+	if t.Method != "" {
+		field := fields[0]
+		if t.Method != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				t,
+				t.Method,
+				t,
+			)
+		}
+	}
+	return nil
 }
