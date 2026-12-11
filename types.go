@@ -17900,6 +17900,7 @@ var (
 	legalEntityFieldContactDetails             = big.NewInt(1 << 5)
 	legalEntityFieldTags                       = big.NewInt(1 << 6)
 	legalEntityFieldPepStatus                  = big.NewInt(1 << 7)
+	legalEntityFieldUserId                     = big.NewInt(1 << 8)
 )
 
 type LegalEntity struct {
@@ -17912,6 +17913,8 @@ type LegalEntity struct {
 	// Additional information that can be added via tags
 	Tags      []*Tag       `json:"tags,omitempty" url:"tags,omitempty"`
 	PepStatus []*PepStatus `json:"pepStatus,omitempty" url:"pepStatus,omitempty"`
+	// Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company
+	UserId *string `json:"userId,omitempty" url:"userId,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -17974,6 +17977,13 @@ func (l *LegalEntity) GetPepStatus() []*PepStatus {
 		return nil
 	}
 	return l.PepStatus
+}
+
+func (l *LegalEntity) GetUserId() *string {
+	if l == nil {
+		return nil
+	}
+	return l.UserId
 }
 
 func (l *LegalEntity) GetExtraProperties() map[string]interface{} {
@@ -18046,6 +18056,13 @@ func (l *LegalEntity) SetPepStatus(pepStatus []*PepStatus) {
 	l.require(legalEntityFieldPepStatus)
 }
 
+// SetUserId sets the UserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LegalEntity) SetUserId(userId *string) {
+	l.UserId = userId
+	l.require(legalEntityFieldUserId)
+}
+
 func (l *LegalEntity) UnmarshalJSON(data []byte) error {
 	type unmarshaler LegalEntity
 	var value unmarshaler
@@ -18097,7 +18114,8 @@ var (
 	legalEntityWithRoleFieldContactDetails             = big.NewInt(1 << 5)
 	legalEntityWithRoleFieldTags                       = big.NewInt(1 << 6)
 	legalEntityWithRoleFieldPepStatus                  = big.NewInt(1 << 7)
-	legalEntityWithRoleFieldRole                       = big.NewInt(1 << 8)
+	legalEntityWithRoleFieldUserId                     = big.NewInt(1 << 8)
+	legalEntityWithRoleFieldRole                       = big.NewInt(1 << 9)
 )
 
 type LegalEntityWithRole struct {
@@ -18110,7 +18128,9 @@ type LegalEntityWithRole struct {
 	// Additional information that can be added via tags
 	Tags      []*Tag       `json:"tags,omitempty" url:"tags,omitempty"`
 	PepStatus []*PepStatus `json:"pepStatus,omitempty" url:"pepStatus,omitempty"`
-	Role      string       `json:"role" url:"role"`
+	// Unique user ID for the legal entity. Use it to identify a shareholder, director, associated party or business partner that is a company
+	UserId *string `json:"userId,omitempty" url:"userId,omitempty"`
+	Role   string  `json:"role" url:"role"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -18173,6 +18193,13 @@ func (l *LegalEntityWithRole) GetPepStatus() []*PepStatus {
 		return nil
 	}
 	return l.PepStatus
+}
+
+func (l *LegalEntityWithRole) GetUserId() *string {
+	if l == nil {
+		return nil
+	}
+	return l.UserId
 }
 
 func (l *LegalEntityWithRole) GetRole() string {
@@ -18250,6 +18277,13 @@ func (l *LegalEntityWithRole) SetTags(tags []*Tag) {
 func (l *LegalEntityWithRole) SetPepStatus(pepStatus []*PepStatus) {
 	l.PepStatus = pepStatus
 	l.require(legalEntityWithRoleFieldPepStatus)
+}
+
+// SetUserId sets the UserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LegalEntityWithRole) SetUserId(userId *string) {
+	l.UserId = userId
+	l.require(legalEntityWithRoleFieldUserId)
 }
 
 // SetRole sets the Role field and marks it as non-optional;
@@ -22787,6 +22821,7 @@ var (
 	ruleHitMetaFieldFalsePositiveDetails  = big.NewInt(1 << 1)
 	ruleHitMetaFieldSanctionsDetails      = big.NewInt(1 << 2)
 	ruleHitMetaFieldIsOngoingScreeningHit = big.NewInt(1 << 3)
+	ruleHitMetaFieldMatched314AListItems  = big.NewInt(1 << 4)
 )
 
 type RuleHitMeta struct {
@@ -22794,6 +22829,7 @@ type RuleHitMeta struct {
 	FalsePositiveDetails  *FalsePositiveDetails `json:"falsePositiveDetails,omitempty" url:"falsePositiveDetails,omitempty"`
 	SanctionsDetails      []*SanctionsDetails   `json:"sanctionsDetails,omitempty" url:"sanctionsDetails,omitempty"`
 	IsOngoingScreeningHit *bool                 `json:"isOngoingScreeningHit,omitempty" url:"isOngoingScreeningHit,omitempty"`
+	Matched314AListItems  map[string]*ListItem  `json:"matched314aListItems,omitempty" url:"matched314aListItems,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -22828,6 +22864,13 @@ func (r *RuleHitMeta) GetIsOngoingScreeningHit() *bool {
 		return nil
 	}
 	return r.IsOngoingScreeningHit
+}
+
+func (r *RuleHitMeta) GetMatched314AListItems() map[string]*ListItem {
+	if r == nil {
+		return nil
+	}
+	return r.Matched314AListItems
 }
 
 func (r *RuleHitMeta) GetExtraProperties() map[string]interface{} {
@@ -22870,6 +22913,13 @@ func (r *RuleHitMeta) SetSanctionsDetails(sanctionsDetails []*SanctionsDetails) 
 func (r *RuleHitMeta) SetIsOngoingScreeningHit(isOngoingScreeningHit *bool) {
 	r.IsOngoingScreeningHit = isOngoingScreeningHit
 	r.require(ruleHitMetaFieldIsOngoingScreeningHit)
+}
+
+// SetMatched314AListItems sets the Matched314AListItems field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RuleHitMeta) SetMatched314AListItems(matched314AListItems map[string]*ListItem) {
+	r.Matched314AListItems = matched314AListItems
+	r.require(ruleHitMetaFieldMatched314AListItems)
 }
 
 func (r *RuleHitMeta) UnmarshalJSON(data []byte) error {
@@ -23775,16 +23825,20 @@ func (s SanctionsDetailsEntityType) Ptr() *SanctionsDetailsEntityType {
 }
 
 var (
-	sanctionsHitContextFieldEntity          = big.NewInt(1 << 0)
-	sanctionsHitContextFieldEntityType      = big.NewInt(1 << 1)
-	sanctionsHitContextFieldUserId          = big.NewInt(1 << 2)
-	sanctionsHitContextFieldTransactionId   = big.NewInt(1 << 3)
-	sanctionsHitContextFieldRuleInstanceId  = big.NewInt(1 << 4)
-	sanctionsHitContextFieldRuleId          = big.NewInt(1 << 5)
-	sanctionsHitContextFieldIban            = big.NewInt(1 << 6)
-	sanctionsHitContextFieldYearOfBirth     = big.NewInt(1 << 7)
-	sanctionsHitContextFieldSearchTerm      = big.NewInt(1 << 8)
-	sanctionsHitContextFieldPaymentMethodId = big.NewInt(1 << 9)
+	sanctionsHitContextFieldEntity            = big.NewInt(1 << 0)
+	sanctionsHitContextFieldEntityType        = big.NewInt(1 << 1)
+	sanctionsHitContextFieldUserId            = big.NewInt(1 << 2)
+	sanctionsHitContextFieldTransactionId     = big.NewInt(1 << 3)
+	sanctionsHitContextFieldRuleInstanceId    = big.NewInt(1 << 4)
+	sanctionsHitContextFieldRuleId            = big.NewInt(1 << 5)
+	sanctionsHitContextFieldIban              = big.NewInt(1 << 6)
+	sanctionsHitContextFieldYearOfBirth       = big.NewInt(1 << 7)
+	sanctionsHitContextFieldSearchTerm        = big.NewInt(1 << 8)
+	sanctionsHitContextFieldPaymentMethodId   = big.NewInt(1 << 9)
+	sanctionsHitContextFieldShareholderId     = big.NewInt(1 << 10)
+	sanctionsHitContextFieldDirectorId        = big.NewInt(1 << 11)
+	sanctionsHitContextFieldAssociatedPartyId = big.NewInt(1 << 12)
+	sanctionsHitContextFieldBusinessPartnerId = big.NewInt(1 << 13)
 )
 
 type SanctionsHitContext struct {
@@ -23798,6 +23852,14 @@ type SanctionsHitContext struct {
 	YearOfBirth     *int                        `json:"yearOfBirth,omitempty" url:"yearOfBirth,omitempty"`
 	SearchTerm      *string                     `json:"searchTerm,omitempty" url:"searchTerm,omitempty"`
 	PaymentMethodId *string                     `json:"paymentMethodId,omitempty" url:"paymentMethodId,omitempty"`
+	// ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.
+	ShareholderId *string `json:"shareholderId,omitempty" url:"shareholderId,omitempty"`
+	// ID (userId) of the director the hit was raised on. Set only for hits on directors (person or company; name, alias or address) that have a userId.
+	DirectorId *string `json:"directorId,omitempty" url:"directorId,omitempty"`
+	// ID (userId) of the associated party the hit was raised on. Set only for hits on associated parties (person or company; name, alias or address) that have a userId.
+	AssociatedPartyId *string `json:"associatedPartyId,omitempty" url:"associatedPartyId,omitempty"`
+	// ID (userId) of the business partner the hit was raised on. Set only for hits on business partners (name, alias or address) that have a userId.
+	BusinessPartnerId *string `json:"businessPartnerId,omitempty" url:"businessPartnerId,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -23874,6 +23936,34 @@ func (s *SanctionsHitContext) GetPaymentMethodId() *string {
 		return nil
 	}
 	return s.PaymentMethodId
+}
+
+func (s *SanctionsHitContext) GetShareholderId() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ShareholderId
+}
+
+func (s *SanctionsHitContext) GetDirectorId() *string {
+	if s == nil {
+		return nil
+	}
+	return s.DirectorId
+}
+
+func (s *SanctionsHitContext) GetAssociatedPartyId() *string {
+	if s == nil {
+		return nil
+	}
+	return s.AssociatedPartyId
+}
+
+func (s *SanctionsHitContext) GetBusinessPartnerId() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BusinessPartnerId
 }
 
 func (s *SanctionsHitContext) GetExtraProperties() map[string]interface{} {
@@ -23958,6 +24048,34 @@ func (s *SanctionsHitContext) SetSearchTerm(searchTerm *string) {
 func (s *SanctionsHitContext) SetPaymentMethodId(paymentMethodId *string) {
 	s.PaymentMethodId = paymentMethodId
 	s.require(sanctionsHitContextFieldPaymentMethodId)
+}
+
+// SetShareholderId sets the ShareholderId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SanctionsHitContext) SetShareholderId(shareholderId *string) {
+	s.ShareholderId = shareholderId
+	s.require(sanctionsHitContextFieldShareholderId)
+}
+
+// SetDirectorId sets the DirectorId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SanctionsHitContext) SetDirectorId(directorId *string) {
+	s.DirectorId = directorId
+	s.require(sanctionsHitContextFieldDirectorId)
+}
+
+// SetAssociatedPartyId sets the AssociatedPartyId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SanctionsHitContext) SetAssociatedPartyId(associatedPartyId *string) {
+	s.AssociatedPartyId = associatedPartyId
+	s.require(sanctionsHitContextFieldAssociatedPartyId)
+}
+
+// SetBusinessPartnerId sets the BusinessPartnerId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SanctionsHitContext) SetBusinessPartnerId(businessPartnerId *string) {
+	s.BusinessPartnerId = businessPartnerId
+	s.require(sanctionsHitContextFieldBusinessPartnerId)
 }
 
 func (s *SanctionsHitContext) UnmarshalJSON(data []byte) error {
