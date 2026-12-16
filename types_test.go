@@ -90000,6 +90000,34 @@ func TestEnumCountryCode(t *testing.T) {
 		assert.Equal(t, CountryCode("N/A"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_XXA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCountryCodeFromString("XXA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CountryCode("XXA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_XXB", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCountryCodeFromString("XXB")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CountryCode("XXB"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_XXC", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCountryCodeFromString("XXC")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CountryCode("XXC"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_XXX", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCountryCodeFromString("XXX")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CountryCode("XXX"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewCountryCodeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)

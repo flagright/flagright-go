@@ -11411,6 +11411,10 @@ const (
 	CountryCodeXy            CountryCode = "XY"
 	CountryCodeXz            CountryCode = "XZ"
 	CountryCodeNotApplicable CountryCode = "N/A"
+	CountryCodeXxa           CountryCode = "XXA"
+	CountryCodeXxb           CountryCode = "XXB"
+	CountryCodeXxc           CountryCode = "XXC"
+	CountryCodeXxx           CountryCode = "XXX"
 )
 
 func NewCountryCodeFromString(s string) (CountryCode, error) {
@@ -11965,6 +11969,14 @@ func NewCountryCodeFromString(s string) (CountryCode, error) {
 		return CountryCodeXz, nil
 	case "N/A":
 		return CountryCodeNotApplicable, nil
+	case "XXA":
+		return CountryCodeXxa, nil
+	case "XXB":
+		return CountryCodeXxb, nil
+	case "XXC":
+		return CountryCodeXxc, nil
+	case "XXX":
+		return CountryCodeXxx, nil
 	}
 	var t CountryCode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -23852,7 +23864,7 @@ type SanctionsHitContext struct {
 	YearOfBirth     *int                        `json:"yearOfBirth,omitempty" url:"yearOfBirth,omitempty"`
 	SearchTerm      *string                     `json:"searchTerm,omitempty" url:"searchTerm,omitempty"`
 	PaymentMethodId *string                     `json:"paymentMethodId,omitempty" url:"paymentMethodId,omitempty"`
-	// ID (userId) of the shareholder the hit was raised on. Set only for hits on person shareholders (name, alias or address) that have a userId.
+	// ID (userId) of the shareholder the hit was raised on. Set only for hits on shareholders (person or company; name, alias or address) that have a userId.
 	ShareholderId *string `json:"shareholderId,omitempty" url:"shareholderId,omitempty"`
 	// ID (userId) of the director the hit was raised on. Set only for hits on directors (person or company; name, alias or address) that have a userId.
 	DirectorId *string `json:"directorId,omitempty" url:"directorId,omitempty"`
