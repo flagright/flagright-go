@@ -96,14 +96,10 @@ func TestConsumerUsersCreateWithWireMock(
 			UserId:           "96647cfd9e8fe66ee0f3362e011e34e8",
 			CreatedTimestamp: 1641654664000,
 			UserDetails: &flagrightgo.UserDetails{
-				Name: &flagrightgo.ConsumerName{
-					FirstName: "Baran",
-					MiddleName: flagrightgo.String(
-						"Realblood",
-					),
-					LastName: flagrightgo.String(
-						"Ozkan",
-					),
+				Name: map[string]any{
+					"firstName":  "Baran",
+					"lastName":   "Ozkan",
+					"middleName": "Realblood",
 				},
 				DateOfBirth: flagrightgo.String(
 					"1991-01-01",

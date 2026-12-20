@@ -18174,7 +18174,7 @@ func TestSettersCardDetails(t *testing.T) {
 
 	t.Run("SetNameOnCard", func(t *testing.T) {
 		obj := &CardDetails{}
-		var fernTestValueNameOnCard *ConsumerName
+		var fernTestValueNameOnCard *ConsumerNameOne
 		obj.SetNameOnCard(fernTestValueNameOnCard)
 		assert.Equal(t, fernTestValueNameOnCard, obj.NameOnCard)
 		assert.NotNil(t, obj.explicitFields)
@@ -18578,7 +18578,7 @@ func TestGettersCardDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CardDetails{}
-		var expected *ConsumerName
+		var expected *ConsumerNameOne
 		obj.NameOnCard = expected
 
 		// Act & Assert
@@ -19491,7 +19491,7 @@ func TestSettersMarkExplicitCardDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CardDetails{}
-		var fernTestValueNameOnCard *ConsumerName
+		var fernTestValueNameOnCard *ConsumerNameOne
 
 		// Act
 		obj.SetNameOnCard(fernTestValueNameOnCard)
@@ -26617,293 +26617,6 @@ func TestSettersMarkExplicitCompanyRegistrationDetails(t *testing.T) {
 
 }
 
-func TestSettersConsumerName(t *testing.T) {
-	t.Run("SetFirstName", func(t *testing.T) {
-		obj := &ConsumerName{}
-		var fernTestValueFirstName string
-		obj.SetFirstName(fernTestValueFirstName)
-		assert.Equal(t, fernTestValueFirstName, obj.FirstName)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetMiddleName", func(t *testing.T) {
-		obj := &ConsumerName{}
-		var fernTestValueMiddleName *string
-		obj.SetMiddleName(fernTestValueMiddleName)
-		assert.Equal(t, fernTestValueMiddleName, obj.MiddleName)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetFatherName", func(t *testing.T) {
-		obj := &ConsumerName{}
-		var fernTestValueFatherName *string
-		obj.SetFatherName(fernTestValueFatherName)
-		assert.Equal(t, fernTestValueFatherName, obj.FatherName)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetLastName", func(t *testing.T) {
-		obj := &ConsumerName{}
-		var fernTestValueLastName *string
-		obj.SetLastName(fernTestValueLastName)
-		assert.Equal(t, fernTestValueLastName, obj.LastName)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersConsumerName(t *testing.T) {
-	t.Run("GetFirstName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var expected string
-		obj.FirstName = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetFirstName(), "getter should return the property value")
-	})
-
-	t.Run("GetFirstName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConsumerName
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetFirstName() // Should return zero value
-	})
-
-	t.Run("GetMiddleName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var expected *string
-		obj.MiddleName = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMiddleName(), "getter should return the property value")
-	})
-
-	t.Run("GetMiddleName_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		obj.MiddleName = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMiddleName(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMiddleName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConsumerName
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMiddleName() // Should return zero value
-	})
-
-	t.Run("GetFatherName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var expected *string
-		obj.FatherName = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetFatherName(), "getter should return the property value")
-	})
-
-	t.Run("GetFatherName_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		obj.FatherName = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetFatherName(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetFatherName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConsumerName
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetFatherName() // Should return zero value
-	})
-
-	t.Run("GetLastName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var expected *string
-		obj.LastName = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetLastName(), "getter should return the property value")
-	})
-
-	t.Run("GetLastName_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		obj.LastName = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetLastName(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetLastName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConsumerName
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetLastName() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitConsumerName(t *testing.T) {
-	t.Run("SetFirstName_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var fernTestValueFirstName string
-
-		// Act
-		obj.SetFirstName(fernTestValueFirstName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetMiddleName_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var fernTestValueMiddleName *string
-
-		// Act
-		obj.SetMiddleName(fernTestValueMiddleName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetFatherName_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var fernTestValueFatherName *string
-
-		// Act
-		obj.SetFatherName(fernTestValueFatherName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetLastName_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-		var fernTestValueLastName *string
-
-		// Act
-		obj.SetLastName(fernTestValueLastName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersConsumerUserEvent(t *testing.T) {
 	t.Run("SetTimestamp", func(t *testing.T) {
 		obj := &ConsumerUserEvent{}
@@ -27512,7 +27225,7 @@ func TestSettersContactDetails(t *testing.T) {
 
 	t.Run("SetName", func(t *testing.T) {
 		obj := &ContactDetails{}
-		var fernTestValueName *ConsumerName
+		var fernTestValueName *ConsumerNameOne
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
 		assert.NotNil(t, obj.explicitFields)
@@ -27698,7 +27411,7 @@ func TestGettersContactDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ContactDetails{}
-		var expected *ConsumerName
+		var expected *ConsumerNameOne
 		obj.Name = expected
 
 		// Act & Assert
@@ -27922,7 +27635,7 @@ func TestSettersMarkExplicitContactDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ContactDetails{}
-		var fernTestValueName *ConsumerName
+		var fernTestValueName *ConsumerNameOne
 
 		// Act
 		obj.SetName(fernTestValueName)
@@ -40437,7 +40150,7 @@ func TestSettersLegalDocument(t *testing.T) {
 
 	t.Run("SetNameOnDocument", func(t *testing.T) {
 		obj := &LegalDocument{}
-		var fernTestValueNameOnDocument *ConsumerName
+		var fernTestValueNameOnDocument *ConsumerNameOne
 		obj.SetNameOnDocument(fernTestValueNameOnDocument)
 		assert.Equal(t, fernTestValueNameOnDocument, obj.NameOnDocument)
 		assert.NotNil(t, obj.explicitFields)
@@ -40636,7 +40349,7 @@ func TestGettersLegalDocument(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &LegalDocument{}
-		var expected *ConsumerName
+		var expected *ConsumerNameOne
 		obj.NameOnDocument = expected
 
 		// Act & Assert
@@ -40891,7 +40604,7 @@ func TestSettersMarkExplicitLegalDocument(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &LegalDocument{}
-		var fernTestValueNameOnDocument *ConsumerName
+		var fernTestValueNameOnDocument *ConsumerNameOne
 
 		// Act
 		obj.SetNameOnDocument(fernTestValueNameOnDocument)
@@ -46099,7 +45812,7 @@ func TestSettersNppDetails(t *testing.T) {
 
 	t.Run("SetName", func(t *testing.T) {
 		obj := &NppDetails{}
-		var fernTestValueName *ConsumerName
+		var fernTestValueName *ConsumerNameOne
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
 		assert.NotNil(t, obj.explicitFields)
@@ -46330,7 +46043,7 @@ func TestGettersNppDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &NppDetails{}
-		var expected *ConsumerName
+		var expected *ConsumerNameOne
 		obj.Name = expected
 
 		// Act & Assert
@@ -47055,7 +46768,7 @@ func TestSettersMarkExplicitNppDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &NppDetails{}
-		var fernTestValueName *ConsumerName
+		var fernTestValueName *ConsumerNameOne
 
 		// Act
 		obj.SetName(fernTestValueName)
@@ -68522,7 +68235,7 @@ func TestSettersMarkExplicitUserBase(t *testing.T) {
 func TestSettersUserDetails(t *testing.T) {
 	t.Run("SetName", func(t *testing.T) {
 		obj := &UserDetails{}
-		var fernTestValueName *ConsumerName
+		var fernTestValueName *ConsumerNameOne
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
 		assert.NotNil(t, obj.explicitFields)
@@ -68623,7 +68336,7 @@ func TestGettersUserDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UserDetails{}
-		var expected *ConsumerName
+		var expected *ConsumerNameOne
 		obj.Name = expected
 
 		// Act & Assert
@@ -69022,7 +68735,7 @@ func TestSettersMarkExplicitUserDetails(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UserDetails{}
-		var fernTestValueName *ConsumerName
+		var fernTestValueName *ConsumerNameOne
 
 		// Act
 		obj.SetName(fernTestValueName)
@@ -81981,39 +81694,6 @@ func TestJSONMarshalingCompanyRegistrationDetails(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingConsumerName(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConsumerName{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled ConsumerName
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj ConsumerName
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj ConsumerName
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingConsumerUserEvent(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -85721,22 +85401,6 @@ func TestStringCompanyRegistrationDetails(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *CompanyRegistrationDetails
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringConsumerName(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConsumerName{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConsumerName
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -97087,29 +96751,6 @@ func TestExtraPropertiesCompanyRegistrationDetails(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *CompanyRegistrationDetails
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesConsumerName(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConsumerName{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConsumerName
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

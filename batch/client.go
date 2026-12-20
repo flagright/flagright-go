@@ -104,6 +104,15 @@ func (c *Client) GetTransactionEvents(
 	return response.Body, nil
 }
 
+// ### Failure reason codes
+//
+// A user that fails validation is not created. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+//
+// * `DUPLICATE_ID_IN_BATCH`: The same `userId` appears more than once in the batch.
+// * `ID_ALREADY_EXISTS`: A user with this `userId` already exists. Use a user event to update it.
+// * `RELATED_ID_NOT_FOUND`: `linkedEntities.parentUserId` refers to a user that does not exist.
+// * `ATTACHMENT_NOT_FOUND`: An attachment on the user could not be found.
+// * `INVALID_TRANSACTION_LIMITS`: A minimum transaction limit is greater than its maximum limit.
 func (c *Client) CreateConsumerUsers(
 	ctx context.Context,
 	request *flagrightgo.UserBatchRequest,
@@ -139,6 +148,15 @@ func (c *Client) GetConsumerUsers(
 	return response.Body, nil
 }
 
+// ### Failure reason codes
+//
+// A user that fails validation is not created. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+//
+// * `DUPLICATE_ID_IN_BATCH`: The same `userId` appears more than once in the batch.
+// * `ID_ALREADY_EXISTS`: A user with this `userId` already exists. Use a user event to update it.
+// * `RELATED_ID_NOT_FOUND`: `linkedEntities.parentUserId` refers to a user that does not exist.
+// * `ATTACHMENT_NOT_FOUND`: An attachment on the user could not be found.
+// * `INVALID_TRANSACTION_LIMITS`: A minimum transaction limit is greater than its maximum limit.
 func (c *Client) CreateBusinessUsers(
 	ctx context.Context,
 	request *flagrightgo.BusinessBatchRequest,
@@ -174,6 +192,14 @@ func (c *Client) GetBusinessUsers(
 	return response.Body, nil
 }
 
+// ### Failure reason codes
+//
+// A user event that fails validation is not applied. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+//
+// * `ID_NOT_FOUND`: No user exists with the event's `userId`.
+// * `RELATED_ID_NOT_FOUND`: The updated `linkedEntities.parentUserId` refers to a user that does not exist.
+// * `ATTACHMENT_NOT_FOUND`: An attachment on the event could not be found.
+// * `INVALID_TRANSACTION_LIMITS`: After the event, a minimum transaction limit of the user would be greater than its maximum limit.
 func (c *Client) CreateConsumerUserEvents(
 	ctx context.Context,
 	request *flagrightgo.ConsumerUserEventBatchRequest,
@@ -209,6 +235,14 @@ func (c *Client) GetConsumerUserEvents(
 	return response.Body, nil
 }
 
+// ### Failure reason codes
+//
+// A user event that fails validation is not applied. It is returned in `failedRecords` with one of these `reasonCode` values. The checks run in this order and the first failure is returned:
+//
+// * `ID_NOT_FOUND`: No user exists with the event's `userId`.
+// * `RELATED_ID_NOT_FOUND`: The updated `linkedEntities.parentUserId` refers to a user that does not exist.
+// * `ATTACHMENT_NOT_FOUND`: An attachment on the event could not be found.
+// * `INVALID_TRANSACTION_LIMITS`: After the event, a minimum transaction limit of the user would be greater than its maximum limit.
 func (c *Client) CreateBusinessUserEvents(
 	ctx context.Context,
 	request *flagrightgo.BusinessUserEventBatchRequest,

@@ -7272,10 +7272,10 @@ type CardDetails struct {
 	// Reference for the transaction
 	TransactionReferenceField *string `json:"transactionReferenceField,omitempty" url:"transactionReferenceField,omitempty"`
 	// Whether 3ds was successfully enforced for the transaction
-	Field3DsDone *bool         `json:"3dsDone,omitempty" url:"3dsDone,omitempty"`
-	NameOnCard   *ConsumerName `json:"nameOnCard,omitempty" url:"nameOnCard,omitempty"`
-	CardExpiry   *CardExpiry   `json:"cardExpiry,omitempty" url:"cardExpiry,omitempty"`
-	PosDetails   *PosDetails   `json:"posDetails,omitempty" url:"posDetails,omitempty"`
+	Field3DsDone *bool            `json:"3dsDone,omitempty" url:"3dsDone,omitempty"`
+	NameOnCard   *ConsumerNameOne `json:"nameOnCard,omitempty" url:"nameOnCard,omitempty"`
+	CardExpiry   *CardExpiry      `json:"cardExpiry,omitempty" url:"cardExpiry,omitempty"`
+	PosDetails   *PosDetails      `json:"posDetails,omitempty" url:"posDetails,omitempty"`
 	// Last 4 digits of Card
 	CardLast4Digits *string `json:"cardLast4Digits,omitempty" url:"cardLast4Digits,omitempty"`
 	// First 6 digits of Card
@@ -7358,7 +7358,7 @@ func (c *CardDetails) GetField3DsDone() *bool {
 	return c.Field3DsDone
 }
 
-func (c *CardDetails) GetNameOnCard() *ConsumerName {
+func (c *CardDetails) GetNameOnCard() *ConsumerNameOne {
 	if c == nil {
 		return nil
 	}
@@ -7570,7 +7570,7 @@ func (c *CardDetails) SetField3DsDone(_3DsDone *bool) {
 
 // SetNameOnCard sets the NameOnCard field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CardDetails) SetNameOnCard(nameOnCard *ConsumerName) {
+func (c *CardDetails) SetNameOnCard(nameOnCard *ConsumerNameOne) {
 	c.NameOnCard = nameOnCard
 	c.require(cardDetailsFieldNameOnCard)
 }
@@ -10203,142 +10203,7 @@ func (c *CompanyRegistrationDetails) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Model for a generic consumer name
-var (
-	consumerNameFieldFirstName  = big.NewInt(1 << 0)
-	consumerNameFieldMiddleName = big.NewInt(1 << 1)
-	consumerNameFieldFatherName = big.NewInt(1 << 2)
-	consumerNameFieldLastName   = big.NewInt(1 << 3)
-)
-
-type ConsumerName struct {
-	// First name of the user
-	FirstName string `json:"firstName" url:"firstName"`
-	// Middle name of the user
-	MiddleName *string `json:"middleName,omitempty" url:"middleName,omitempty"`
-	// Name of the father of the user
-	FatherName *string `json:"fatherName,omitempty" url:"fatherName,omitempty"`
-	// Last name of the user
-	LastName *string `json:"lastName,omitempty" url:"lastName,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *ConsumerName) GetFirstName() string {
-	if c == nil {
-		return ""
-	}
-	return c.FirstName
-}
-
-func (c *ConsumerName) GetMiddleName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.MiddleName
-}
-
-func (c *ConsumerName) GetFatherName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.FatherName
-}
-
-func (c *ConsumerName) GetLastName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.LastName
-}
-
-func (c *ConsumerName) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *ConsumerName) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetFirstName sets the FirstName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConsumerName) SetFirstName(firstName string) {
-	c.FirstName = firstName
-	c.require(consumerNameFieldFirstName)
-}
-
-// SetMiddleName sets the MiddleName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConsumerName) SetMiddleName(middleName *string) {
-	c.MiddleName = middleName
-	c.require(consumerNameFieldMiddleName)
-}
-
-// SetFatherName sets the FatherName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConsumerName) SetFatherName(fatherName *string) {
-	c.FatherName = fatherName
-	c.require(consumerNameFieldFatherName)
-}
-
-// SetLastName sets the LastName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConsumerName) SetLastName(lastName *string) {
-	c.LastName = lastName
-	c.require(consumerNameFieldLastName)
-}
-
-func (c *ConsumerName) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConsumerName
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = ConsumerName(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *ConsumerName) MarshalJSON() ([]byte, error) {
-	type embed ConsumerName
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *ConsumerName) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
+type ConsumerNameOne = any
 
 // Model for consumer user-related events
 var (
@@ -10587,8 +10452,8 @@ type ContactDetails struct {
 	// Website of the company
 	Websites []string `json:"websites,omitempty" url:"websites,omitempty"`
 	// Address(es) of the company
-	Addresses []*Address    `json:"addresses,omitempty" url:"addresses,omitempty"`
-	Name      *ConsumerName `json:"name,omitempty" url:"name,omitempty"`
+	Addresses []*Address       `json:"addresses,omitempty" url:"addresses,omitempty"`
+	Name      *ConsumerNameOne `json:"name,omitempty" url:"name,omitempty"`
 	// Additional information that can be added via tags
 	Tags []*Tag `json:"tags,omitempty" url:"tags,omitempty"`
 
@@ -10634,7 +10499,7 @@ func (c *ContactDetails) GetAddresses() []*Address {
 	return c.Addresses
 }
 
-func (c *ContactDetails) GetName() *ConsumerName {
+func (c *ContactDetails) GetName() *ConsumerNameOne {
 	if c == nil {
 		return nil
 	}
@@ -10699,7 +10564,7 @@ func (c *ContactDetails) SetAddresses(addresses []*Address) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ContactDetails) SetName(name *ConsumerName) {
+func (c *ContactDetails) SetName(name *ConsumerNameOne) {
 	c.Name = name
 	c.require(contactDetailsFieldName)
 }
@@ -17722,8 +17587,8 @@ type LegalDocument struct {
 	DocumentExpirationDate *float64     `json:"documentExpirationDate,omitempty" url:"documentExpirationDate,omitempty"`
 	DocumentIssuedCountry  *CountryCode `json:"documentIssuedCountry,omitempty" url:"documentIssuedCountry,omitempty"`
 	// Additional information that can be added via tags
-	Tags           []*Tag        `json:"tags,omitempty" url:"tags,omitempty"`
-	NameOnDocument *ConsumerName `json:"nameOnDocument,omitempty" url:"nameOnDocument,omitempty"`
+	Tags           []*Tag           `json:"tags,omitempty" url:"tags,omitempty"`
+	NameOnDocument *ConsumerNameOne `json:"nameOnDocument,omitempty" url:"nameOnDocument,omitempty"`
 	// State or province that issued the user's identity document
 	DocumentIssuedState *string `json:"documentIssuedState,omitempty" url:"documentIssuedState,omitempty"`
 
@@ -17776,7 +17641,7 @@ func (l *LegalDocument) GetTags() []*Tag {
 	return l.Tags
 }
 
-func (l *LegalDocument) GetNameOnDocument() *ConsumerName {
+func (l *LegalDocument) GetNameOnDocument() *ConsumerNameOne {
 	if l == nil {
 		return nil
 	}
@@ -17848,7 +17713,7 @@ func (l *LegalDocument) SetTags(tags []*Tag) {
 
 // SetNameOnDocument sets the NameOnDocument field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *LegalDocument) SetNameOnDocument(nameOnDocument *ConsumerName) {
+func (l *LegalDocument) SetNameOnDocument(nameOnDocument *ConsumerNameOne) {
 	l.NameOnDocument = nameOnDocument
 	l.require(legalDocumentFieldNameOnDocument)
 }
@@ -20358,9 +20223,9 @@ var (
 type NppDetails struct {
 	CounterpartyType *CounterpartyType `json:"counterpartyType,omitempty" url:"counterpartyType,omitempty"`
 	// Account number
-	AccountNumber *string       `json:"accountNumber,omitempty" url:"accountNumber,omitempty"`
-	Name          *ConsumerName `json:"name,omitempty" url:"name,omitempty"`
-	EmailId       *EmailId      `json:"emailId,omitempty" url:"emailId,omitempty"`
+	AccountNumber *string          `json:"accountNumber,omitempty" url:"accountNumber,omitempty"`
+	Name          *ConsumerNameOne `json:"name,omitempty" url:"name,omitempty"`
+	EmailId       *EmailId         `json:"emailId,omitempty" url:"emailId,omitempty"`
 	// Contact number
 	ContactNumber *string `json:"contactNumber,omitempty" url:"contactNumber,omitempty"`
 	// BSB number
@@ -20417,7 +20282,7 @@ func (n *NppDetails) GetAccountNumber() *string {
 	return n.AccountNumber
 }
 
-func (n *NppDetails) GetName() *ConsumerName {
+func (n *NppDetails) GetName() *ConsumerNameOne {
 	if n == nil {
 		return nil
 	}
@@ -20587,7 +20452,7 @@ func (n *NppDetails) SetAccountNumber(accountNumber *string) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (n *NppDetails) SetName(name *ConsumerName) {
+func (n *NppDetails) SetName(name *ConsumerNameOne) {
 	n.Name = name
 	n.require(nppDetailsFieldName)
 }
@@ -29591,7 +29456,7 @@ var (
 )
 
 type UserDetails struct {
-	Name *ConsumerName `json:"name,omitempty" url:"name,omitempty"`
+	Name *ConsumerNameOne `json:"name,omitempty" url:"name,omitempty"`
 	// Date of birth of the user (YYYY-MM-DD)
 	DateOfBirth *string `json:"dateOfBirth,omitempty" url:"dateOfBirth,omitempty"`
 	// Internal category of the user
@@ -29616,7 +29481,7 @@ type UserDetails struct {
 	rawJSON         json.RawMessage
 }
 
-func (u *UserDetails) GetName() *ConsumerName {
+func (u *UserDetails) GetName() *ConsumerNameOne {
 	if u == nil {
 		return nil
 	}
@@ -29716,7 +29581,7 @@ func (u *UserDetails) require(field *big.Int) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UserDetails) SetName(name *ConsumerName) {
+func (u *UserDetails) SetName(name *ConsumerNameOne) {
 	u.Name = name
 	u.require(userDetailsFieldName)
 }
